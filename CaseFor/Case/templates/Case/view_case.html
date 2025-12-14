@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ title }} :: {{ block.super }}
+{% endblock %}
+
+{% block sidebar %}
+{% include 'inc/_sidebar.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="card mb-3">
+    {{ forloop.counter }}
+    <div class="card-header">
+        Категория:<a href="{{ case_item.category.get_absolute_url }}">{{ case_item.category }}</a>
+    </div>
+    <div class="card-body">
+        {% if item.photo %}
+        <img src="{{ case_item.photo.url }}" class="mr-3" width="350" alt="Photo">
+        {% else %}
+        <h6>Фото нет</h6>
+        {% endif %}
+    </div>
+    <div class="card-body">
+        <h5 class="card-title {% cycle 'text-success' 'text-danger' 'text-primary' %}">{{ case_item.title }}</h5>
+        <p class="card-text">{{ case_item.content|linebreaks }}</p>
+
+    </div>
+    <div class="card-footer text-body-secondary">
+        {{ case_item.created_at|date:'Y-m-d H:i' }}
+    </div>
+</div>
+{% endblock %}
